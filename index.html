@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BELFORTS｜生成AIを、事業の現場へ。</title>
+<meta name="description" content="合同会社BELFORTSは、生成AIを研究にとどめず、実際の事業と現場の成果につなぐ会社です。市場をデータで捉え、生成AIで制作・運用を自動化し、必要な人へ必要な情報とサービスを届けます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090d; --bg2:#0b0e14; --panel:#0f131b; --panel2:#121722;
+    --line:#1b2330; --line2:#252f3f;
+    --ink:#f0f4fa; --sub:#9aa7bd; --dim:#586173;
+    --a1:#5eead4; --a2:#38bdf8; --a3:#818cf8;
+    --grad:linear-gradient(100deg,#5eead4,#38bdf8 55%,#818cf8);
+    --glow:rgba(56,189,248,.5);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans JP","Inter",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .mono{font-family:"Space Grotesk","Inter",sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  a{color:inherit;text-decoration:none}
+  .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  ::selection{background:rgba(94,234,212,.25)}
+
+  /* global noise + vignette */
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.035;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
+
+  /* header */
+  header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(7,9,13,.7);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;transition:.3s}
+  header.scrolled .nav{height:64px}
+  .logo{font-family:"Space Grotesk";font-size:21px;font-weight:700;letter-spacing:.16em;position:relative}
+  .logo b{color:var(--a1)}
+  .menu{display:flex;gap:38px;font-size:13.5px;font-weight:500;letter-spacing:.03em}
+  .menu a{color:var(--sub);position:relative;transition:.2s;padding:4px 0}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--grad);transition:.25s}
+  .menu a:hover{color:var(--ink)}
+  .menu a:hover::after{width:100%}
+  .navcta{font-size:13px;font-weight:600;border:1px solid var(--line2);padding:10px 20px;border-radius:8px;transition:.25s;position:relative;overflow:hidden}
+  .navcta:hover{border-color:transparent;color:#05201f;background:var(--grad)}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 90px;overflow:hidden}
+  #net{position:absolute;inset:0;z-index:1;opacity:.55}
+  .aurora{position:absolute;z-index:0;filter:blur(70px);border-radius:50%;opacity:.5;pointer-events:none;animation:float 16s ease-in-out infinite}
+  .a-a{width:520px;height:520px;background:radial-gradient(circle,#0e7490,transparent 62%);top:-120px;left:-80px}
+  .a-b{width:600px;height:600px;background:radial-gradient(circle,#4338ca,transparent 62%);top:-40px;right:-140px;animation-delay:-5s}
+  .a-c{width:460px;height:460px;background:radial-gradient(circle,#0f766e,transparent 62%);bottom:-160px;left:35%;animation-delay:-9s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(28px,-26px) scale(1.06)}66%{transform:translate(-22px,18px) scale(.96)}}
+  .grid-bg{position:absolute;inset:0;z-index:1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:60px 60px;opacity:.4;mask-image:radial-gradient(ellipse 80% 60% at 50% 32%,#000,transparent 78%)}
+  .hero .wrap{position:relative;z-index:3}
+  .tagpill{display:inline-flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-size:12px;letter-spacing:.16em;color:var(--sub);
+    border:1px solid var(--line2);border-radius:999px;padding:8px 17px;margin-bottom:32px;background:rgba(15,19,27,.5);backdrop-filter:blur(6px)}
+  .tagpill .dot{width:7px;height:7px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 0 var(--glow);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.6)}70%{box-shadow:0 0 0 9px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+  .hero h1{font-size:clamp(38px,6.4vw,78px);line-height:1.22;font-weight:700;letter-spacing:-.01em;margin-bottom:30px}
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero p{font-size:clamp(15px,1.4vw,18px);color:var(--sub);max-width:580px}
+  .hero .acts{margin-top:46px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:10px;font-size:14px;font-weight:600;letter-spacing:.02em;transition:.25s;position:relative;overflow:hidden}
+  .btn.p{background:var(--grad);color:#04211f;box-shadow:0 8px 30px -10px var(--glow)}
+  .btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 40px -10px var(--glow)}
+  .btn.p .arw{transition:.25s}
+  .btn.p:hover .arw{transform:translateX(4px)}
+  .btn.g{border:1px solid var(--line2);color:var(--ink)}
+  .btn.g:hover{border-color:var(--a2);color:var(--a1)}
+  .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;color:var(--dim);font-family:"Space Grotesk";font-size:11px;letter-spacing:.3em;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scroll-cue .bar{width:1px;height:44px;background:linear-gradient(var(--a2),transparent);animation:drop 2s ease-in-out infinite}
+  @keyframes drop{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* marquee */
+  .marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:20px 0}
+  .marq-track{display:flex;gap:52px;white-space:nowrap;width:max-content;animation:scrollx 32s linear infinite;font-family:"Space Grotesk";font-size:14px;letter-spacing:.14em;color:var(--dim)}
+  .marq-track span{display:inline-flex;align-items:center;gap:52px}
+  .marq-track b{color:var(--sub);font-weight:500}
+  .marq .star{color:var(--a1)}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+
+  section{padding:120px 0;position:relative}
+  .kicker{font-family:"Space Grotesk";font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--a1);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .kicker::before{content:"";width:26px;height:1px;background:var(--a1)}
+  .h-sec{font-size:clamp(28px,3.8vw,46px);font-weight:700;letter-spacing:-.01em;line-height:1.34;margin-bottom:20px}
+  .lead{color:var(--sub);font-size:16px;max-width:730px}
+
+  /* reveal */
+  .rev{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .rev.in{opacity:1;transform:none}
+  .rev.d1{transition-delay:.08s}.rev.d2{transition-delay:.16s}.rev.d3{transition-delay:.24s}
+
+  /* technology */
+  .tech{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+  .tcard{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:38px 32px;overflow:hidden;transition:.3s;isolation:isolate}
+  .tcard .spot{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(56,189,248,.14),transparent 60%)}
+  .tcard:hover{transform:translateY(-5px);border-color:var(--line2)}
+  .tcard:hover .spot{opacity:1}
+  .tcard .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:20px;
+    background:linear-gradient(145deg,rgba(94,234,212,.16),rgba(129,140,248,.16));border:1px solid var(--line2)}
+  .tcard .ico svg{width:22px;height:22px;stroke:var(--a1);fill:none;stroke-width:1.6}
+  .tnum{font-family:"Space Grotesk";font-size:12px;letter-spacing:.14em;color:var(--dim);margin-bottom:6px}
+  .tcard h3{font-size:19px;font-weight:700;margin-bottom:12px;letter-spacing:.01em}
+  .tcard p{font-size:14.5px;color:var(--sub)}
+
+  /* focus */
+  .focus-list{margin-top:56px;border-top:1px solid var(--line)}
+  .frow{display:grid;grid-template-columns:64px 1fr 1.5fr;gap:30px;padding:38px 10px;border-bottom:1px solid var(--line);align-items:start;transition:.3s;position:relative}
+  .frow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--grad);transform:scaleY(0);transform-origin:top;transition:.35s}
+  .frow:hover{background:linear-gradient(90deg,rgba(56,189,248,.05),transparent);padding-left:22px}
+  .frow:hover::before{transform:scaleY(1)}
+  .frow .fi{font-family:"Space Grotesk";color:var(--a1);font-size:15px;letter-spacing:.1em;padding-top:4px}
+  .frow h4{font-size:21px;font-weight:700;letter-spacing:.01em}
+  .frow p{color:var(--sub);font-size:15px}
+
+  /* mission band */
+  .band{text-align:center;position:relative;overflow:hidden;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band .glowb{position:absolute;width:700px;height:400px;left:50%;top:50%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(94,234,212,.1),transparent 60%);filter:blur(40px)}
+  .band .wrap{position:relative}
+  .band .q{font-size:clamp(17px,2.7vw,35px);font-weight:700;line-height:1.5;letter-spacing:-.01em;margin:0 auto}
+  .band .ql{display:block;white-space:nowrap}
+  .band .ql+.ql{margin-top:.4em}
+  .band .sub{color:var(--sub);margin-top:28px;max-width:600px;margin-left:auto;margin-right:auto}
+
+  /* company */
+  .tbl{width:100%;border-collapse:collapse;margin-top:52px;font-size:15px}
+  .tbl th,.tbl td{text-align:left;padding:22px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{width:210px;color:var(--sub);font-weight:500;letter-spacing:.05em}
+  .tbl tr{transition:.2s}
+  .tbl tr:hover th{color:var(--a1)}
+
+  /* contact */
+  .contact{background:var(--bg2);border-top:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
+  .contact .glowb{position:absolute;width:640px;height:360px;left:50%;bottom:-140px;transform:translateX(-50%);
+    background:radial-gradient(circle,rgba(129,140,248,.12),transparent 60%);filter:blur(40px)}
+  .contact .wrap{position:relative}
+  .mail{font-family:"Space Grotesk";font-size:clamp(16px,2vw,20px);letter-spacing:.02em;display:inline-block;transition:.25s}
+  .mail:hover{color:var(--a1)}
+  /* form */
+  .form{max-width:620px;margin:44px auto 0;text-align:left}
+  .frow2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:12.5px;letter-spacing:.06em;color:var(--sub);margin-bottom:8px;font-weight:500}
+  .field label .req{color:var(--a1)}
+  .field input,.field textarea{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:10px;
+    padding:14px 16px;color:var(--ink);font-family:inherit;font-size:15px;transition:.2s;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:#4b566a}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--a2);box-shadow:0 0 0 3px rgba(56,189,248,.14);background:var(--panel2)}
+  .form .btn{width:100%;justify-content:center;margin-top:6px;cursor:pointer;border:none;font-family:inherit}
+  .form-note{font-size:12.5px;color:var(--dim);text-align:center;margin-top:16px}
+  .form-note a{color:var(--sub);border-bottom:1px solid var(--line2)}
+  @media(max-width:620px){.frow2{grid-template-columns:1fr}}
+
+  footer{border-top:1px solid var(--line);padding:44px 0;font-size:13px;color:var(--dim)}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+
+  @media(max-width:880px){
+    .menu,.navcta{display:none}
+    .tech-grid{grid-template-columns:1fr}
+    .frow{grid-template-columns:1fr;gap:8px}
+    .frow:hover{padding-left:10px}
+    section{padding:82px 0}
+    .tbl th{width:132px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .aurora,.marq-track,.scroll-cue .bar,.tagpill .dot{animation:none}
+    .rev{transition:none;opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo">BEL<b>·</b>FORTS</a>
+    <nav class="menu">
+      <a href="#technology">取り組む技術</a>
+      <a href="#focus">領域</a>
+      <a href="#mission">ミッション</a>
+      <a href="#company">会社概要</a>
+    </nav>
+    <a href="#contact" class="navcta">お問い合わせ</a>
+  </div>
+</header>
+
+<div id="top" class="hero">
+  <canvas id="net"></canvas>
+  <div class="aurora a-a"></div>
+  <div class="aurora a-b"></div>
+  <div class="aurora a-c"></div>
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="tagpill mono rev"><span class="dot"></span>GENERATIVE&nbsp;AI &nbsp;×&nbsp; REAL&nbsp;BUSINESS</div>
+    <h1>
+      <span class="line rev d1">生成AIを、</span>
+      <span class="line rev d2"><span class="gt">事業の現場</span>へ。</span>
+    </h1>
+    <p class="rev d3">研究のなかで止めない。生成AIを、実際に人の役に立つプロダクトと、事業の成果につなぐ。BELFORTSは、その「最後の一歩」を設計する会社です。</p>
+    <div class="acts rev d3">
+      <a href="#contact" class="btn p">お問い合わせ <span class="arw">→</span></a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><div class="bar"></div></div>
+</div>
+
+<div class="marq">
+  <div class="marq-track">
+    <span><b>RETRIEVAL-GROUNDED</b><i class="star">✦</i><b>AUTOMATED PIPELINE</b><i class="star">✦</i><b>MULTI-LAYER GATES</b><i class="star">✦</i><b>SINCE 2023.12.08</b><i class="star">✦</i><b>DATA-DRIVEN</b><i class="star">✦</i><b>HUMAN-FIRST</b><i class="star">✦</i></span>
+    <span><b>RETRIEVAL-GROUNDED</b><i class="star">✦</i><b>AUTOMATED PIPELINE</b><i class="star">✦</i><b>MULTI-LAYER GATES</b><i class="star">✦</i><b>SINCE 2023.12.08</b><i class="star">✦</i><b>DATA-DRIVEN</b><i class="star">✦</i><b>HUMAN-FIRST</b><i class="star">✦</i></span>
+  </div>
+</div>
+
+<section id="technology" class="tech">
+  <div class="wrap">
+    <div class="kicker rev">Technology</div>
+    <h2 class="h-sec rev">私たちが取り組む技術</h2>
+    <p class="lead rev">大きな言語モデルをつくること自体が目的ではありません。生成AIを「信頼できる形」で「現場で回る形」にすること——その3つの技術に、私たちは集中しています。</p>
+    <div class="tech-grid">
+      <div class="tcard rev d1"><div class="spot"></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div>
+        <div class="tnum mono">01 / RETRIEVAL</div>
+        <h3>一次情報に根ざした生成</h3>
+        <p>生成AIの弱点は、もっともらしい誤りです。公的データや一次ソースに結び付けて出力し、根拠と更新日を明示する仕組みを標準化。「検証できる情報」だけを世に出します。</p>
+      </div>
+      <div class="tcard rev d2"><div class="spot"></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h8"/><circle cx="18" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg></div>
+        <div class="tnum mono">02 / PIPELINE</div>
+        <h3>制作から運用までの自動化</h3>
+        <p>情報の収集、原稿の生成、品質チェック、公開、鮮度の更新まで。人手の工程をパイプライン化し、24時間止まらずに回り続ける運用基盤を設計します。</p>
+      </div>
+      <div class="tcard rev d3"><div class="spot"></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="tnum mono">03 / EVALUATION</div>
+        <h3>多層の品質ゲート</h3>
+        <p>AIの出力をそのまま信じない。網羅性・正確性・重複を機械的に検査する多層のゲートを通し、基準を満たさないものは公開させない。品質を仕組みで担保します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="focus">
+  <div class="wrap">
+    <div class="kicker rev">Focus</div>
+    <h2 class="h-sec rev">取り組む領域</h2>
+    <p class="lead rev">技術を、机上ではなく「誰かの役に立つ形」で届けるために。私たちは次の領域で、生成AIを実装しています。</p>
+    <div class="focus-list">
+      <div class="frow rev">
+        <div class="fi mono">A</div>
+        <h4>情報メディアの自律運営</h4>
+        <p>大きな意思決定を控えた人へ、信頼できる情報と相談先を届ける。特定分野に特化した情報メディアを、生成AIで制作・更新しながら自ら運営します。</p>
+      </div>
+      <div class="frow rev">
+        <div class="fi mono">B</div>
+        <h4>マーケティングの高度化</h4>
+        <p>探している人に、必要なサービスを見つけてもらう。データ分析と生成AIを組み合わせ、届けるべき相手へ、届くべきメッセージを設計します。</p>
+      </div>
+      <div class="frow rev">
+        <div class="fi mono">C</div>
+        <h4>業務のAI実装支援</h4>
+        <p>現場が本当に楽になるところまで。生成AIとDXを日々の業務に根づかせ、人が人にしかできない仕事に時間を使える状態をつくります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mission" class="band">
+  <div class="glowb"></div>
+  <div class="wrap">
+    <div class="kicker rev" style="justify-content:center">Our Belief</div>
+    <p class="q rev"><span class="ql">本当に良いものが、埋もれてしまわないように。</span><span class="ql"><span class="gt">探している人</span>と<span class="gt">応えられる事業</span>を、正しくつなぐ。</span></p>
+    <p class="sub rev d1">生成AIは、その「出会い」を今までにない規模と速さで設計できる技術だと、私たちは考えています。</p>
+  </div>
+</section>
+
+<section id="company">
+  <div class="wrap">
+    <div class="kicker rev">Company</div>
+    <h2 class="h-sec rev">会社概要</h2>
+    <table class="tbl rev d1">
+      <tr><th>商号</th><td>合同会社BELFORTS（BELFORTS LLC）</td></tr>
+      <tr><th>代表者</th><td>代表　中嶋 匡哉</td></tr>
+      <tr><th>設立</th><td>2023年12月8日</td></tr>
+      <tr><th>所在地</th><td>〒150-0002　東京都渋谷区渋谷2-19-15　宮益坂ビルディング609</td></tr>
+      <tr><th>事業内容</th><td>生成AI・DXコンサルティング／Webマーケティング支援／情報メディアの開発・運営</td></tr>
+      <tr><th>連絡先</th><td>k_nakashima@bel-forts.com</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="glowb"></div>
+  <div class="wrap">
+    <div class="kicker rev" style="justify-content:center">Contact</div>
+    <h2 class="h-sec rev">お問い合わせ</h2>
+    <p class="lead rev d1" style="margin:0 auto;">「こんなことはできる？」の段階で構いません。ご相談も協業のお話も、お気軽にどうぞ。</p>
+    <form class="form rev d2" id="cform">
+      <div class="frow2">
+        <div class="field">
+          <label for="f-name">お名前 <span class="req">*</span></label>
+          <input id="f-name" name="name" type="text" placeholder="山田 太郎" required>
+        </div>
+        <div class="field">
+          <label for="f-company">会社名・団体名</label>
+          <input id="f-company" name="company" type="text" placeholder="株式会社〇〇">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">メールアドレス <span class="req">*</span></label>
+        <input id="f-email" name="email" type="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="f-msg">ご相談内容 <span class="req">*</span></label>
+        <textarea id="f-msg" name="message" rows="5" placeholder="ご相談・お問い合わせの内容をご記入ください。" required></textarea>
+      </div>
+      <button type="submit" class="btn p">送信する <span class="arw">→</span></button>
+      <p class="form-note">送信すると、ご利用のメールソフトが起動します。うまく起動しない場合は <a href="mailto:k_nakashima@bel-forts.com">k_nakashima@bel-forts.com</a> まで直接ご連絡ください。</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo">BEL<b style="color:var(--a1)">·</b>FORTS</div>
+    <small>© 2026 合同会社BELFORTS （BELFORTS LLC）</small>
+  </div>
+</footer>
+
+<script>
+  // header shrink
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>20),{passive:true});
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.16});
+  document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+  // card cursor spotlight
+  document.querySelectorAll('.tcard').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
+      c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  });
+
+  // hero neural network canvas
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+  let W,H,pts,DPR=Math.min(devicePixelRatio||1,2);
+  function resize(){W=cv.width=innerWidth*DPR;H=cv.height=(cv.parentElement.offsetHeight)*DPR;cv.style.width=innerWidth+'px';cv.style.height=cv.parentElement.offsetHeight+'px';init();}
+  function init(){const n=Math.min(70,Math.round(innerWidth/22));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28*DPR,vy:(Math.random()-.5)*.28*DPR}));}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const R=140*DPR;
+    for(let i=0;i<pts.length;i++){const p=pts[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
+        if(d<R){const a=(1-d/R)*.5;ctx.strokeStyle='rgba(94,220,240,'+a+')';ctx.lineWidth=DPR*.6;
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
+      ctx.fillStyle='rgba(150,230,240,.85)';ctx.beginPath();ctx.arc(p.x,p.y,1.5*DPR,0,7);ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  if(!reduce){resize();addEventListener('resize',resize);draw();}
+
+  // contact form -> mailto
+  const cf=document.getElementById('cform');
+  if(cf){cf.addEventListener('submit',e=>{
+    e.preventDefault();
+    const g=id=>(document.getElementById(id).value||'').trim();
+    const name=g('f-name'),company=g('f-company'),email=g('f-email'),msg=g('f-msg');
+    const subject='【お問い合わせ】'+name+(company?'（'+company+'）':'');
+    const body=['お名前： '+name,'会社名・団体名： '+company,'メール： '+email,'','ご相談内容：',msg].join('\n');
+    location.href='mailto:k_nakashima@bel-forts.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  });}
+</script>
+</body>
+</html>
