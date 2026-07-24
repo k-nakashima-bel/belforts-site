@@ -301,6 +301,10 @@
     <h2 class="h-sec rev">お問い合わせ</h2>
     <p class="lead rev d1" style="margin:0 auto;">「こんなことはできる？」の段階で構いません。ご相談も協業のお話も、お気軽にどうぞ。</p>
     <form class="form rev d2" id="cform">
+      <input type="hidden" name="access_key" value="63b74cff-3ab4-463f-bad6-f7d7eab9cecb">
+      <input type="hidden" name="subject" value="【お問い合わせ】BELFORTS サイト">
+      <input type="hidden" name="from_name" value="BELFORTS お問い合わせフォーム">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <div class="frow2">
         <div class="field">
           <label for="f-name">お名前 <span class="req">*</span></label>
@@ -319,8 +323,8 @@
         <label for="f-msg">ご相談内容 <span class="req">*</span></label>
         <textarea id="f-msg" name="message" rows="5" placeholder="ご相談・お問い合わせの内容をご記入ください。" required></textarea>
       </div>
-      <button type="submit" class="btn p">送信する <span class="arw">→</span></button>
-      <p class="form-note">送信すると、ご利用のメールソフトが起動します。うまく起動しない場合は <a href="mailto:k_nakashima@bel-forts.com">k_nakashima@bel-forts.com</a> まで直接ご連絡ください。</p>
+      <button type="submit" class="btn p" id="fsubmit">送信する <span class="arw">→</span></button>
+      <p class="form-note" id="fstatus">ご入力内容は <a href="mailto:k_nakashima@bel-forts.com">k_nakashima@bel-forts.com</a> に届きます。</p>
     </form>
   </div>
 </section>
@@ -368,16 +372,37 @@
   }
   if(!reduce){resize();addEventListener('resize',resize);draw();}
 
-  // contact form -> mailto
+  // contact form -> Web3Forms (送信内容がメールで届く / DB不要)
   const cf=document.getElementById('cform');
-  if(cf){cf.addEventListener('submit',e=>{
-    e.preventDefault();
-    const g=id=>(document.getElementById(id).value||'').trim();
-    const name=g('f-name'),company=g('f-company'),email=g('f-email'),msg=g('f-msg');
-    const subject='【お問い合わせ】'+name+(company?'（'+company+'）':'');
-    const body=['お名前： '+name,'会社名・団体名： '+company,'メール： '+email,'','ご相談内容：',msg].join('\n');
-    location.href='mailto:k_nakashima@bel-forts.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  });}
+  if(cf){
+    const status=document.getElementById('fstatus');
+    const btn=document.getElementById('fsubmit');
+    cf.addEventListener('submit',async e=>{
+      e.preventDefault();
+      btn.disabled=true; const orig=btn.innerHTML; btn.innerHTML='送信中…';
+      status.style.color='var(--sub)'; status.textContent='送信しています…';
+      try{
+        const data=Object.fromEntries(new FormData(cf).entries());
+        const res=await fetch('https://api.web3forms.com/submit',{
+          method:'POST',
+          headers:{'Content-Type':'application/json',Accept:'application/json'},
+          body:JSON.stringify(data)
+        });
+        const json=await res.json();
+        if(json.success){
+          cf.reset();
+          status.style.color='var(--a1)';
+          status.textContent='送信しました。お問い合わせありがとうございます。折り返しご連絡いたします。';
+        }else{
+          status.style.color='#f87171';
+          status.innerHTML='送信に失敗しました。お手数ですが <a href="mailto:k_nakashima@bel-forts.com">k_nakashima@bel-forts.com</a> まで直接ご連絡ください。';
+        }
+      }catch(err){
+        status.style.color='#f87171';
+        status.innerHTML='送信に失敗しました。お手数ですが <a href="mailto:k_nakashima@bel-forts.com">k_nakashima@bel-forts.com</a> まで直接ご連絡ください。';
+      }finally{ btn.disabled=false; btn.innerHTML=orig; }
+    });
+  }
 </script>
 </body>
 </html>
