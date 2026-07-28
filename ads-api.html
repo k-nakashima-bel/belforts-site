@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Ads API — Tool Design｜BELFORTS LLC（合同会社BELFORTS）</title>
+<meta name="description" content="BELFORTS LLC's internal, read-only keyword research tool built on the Google Ads API. Purpose, API services used, data flow, access scope, and limitations.">
+<link rel="canonical" href="https://bel-forts.com/ads-api.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090d; --bg2:#0b0e14; --panel:#0f131b;
+    --line:#1b2330; --line2:#252f3f;
+    --ink:#f0f4fa; --sub:#9aa7bd; --dim:#586173;
+    --a1:#5eead4; --a2:#38bdf8;
+    --grad:linear-gradient(100deg,#5eead4,#38bdf8 55%,#818cf8);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"Space Grotesk","Inter",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px}
+  a{color:var(--a2);text-decoration:none;border-bottom:1px solid rgba(56,189,248,.35)}
+  a:hover{color:var(--a1);border-bottom-color:var(--a1)}
+  .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  header{border-bottom:1px solid var(--line);background:rgba(7,9,13,.86);backdrop-filter:blur(14px);position:sticky;top:0;z-index:40}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:"Space Grotesk";font-size:19px;font-weight:700;letter-spacing:.16em;color:var(--ink);border:none}
+  .logo b{color:var(--a1)}
+  .nav .back{font-size:13px;color:var(--sub);border:none}
+  .nav .back:hover{color:var(--a1)}
+
+  .head{padding:64px 0 40px;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .kicker{font-family:"Space Grotesk";font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--a1);margin-bottom:16px}
+  h1{font-size:clamp(26px,4vw,40px);line-height:1.3;font-weight:700;letter-spacing:-.01em;margin-bottom:18px}
+  .meta{font-size:13.5px;color:var(--sub);line-height:2}
+  .meta b{color:var(--ink);font-weight:500}
+  .ja{margin-top:26px;padding:20px 22px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);
+      font-family:"Noto Sans JP",sans-serif;font-size:14px;color:var(--sub)}
+  .ja strong{color:var(--ink);font-weight:500}
+
+  main{padding:16px 0 40px}
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
+  section:last-child{border-bottom:none}
+  h2{font-size:20px;font-weight:700;margin-bottom:14px;letter-spacing:.01em}
+  h2 .n{font-family:"Space Grotesk";color:var(--a1);margin-right:10px;font-size:16px}
+  p{color:var(--sub);font-size:15px;margin-bottom:12px}
+  p:last-child{margin-bottom:0}
+  ul{margin:12px 0 0 0;padding:0;list-style:none}
+  li{color:var(--sub);font-size:15px;padding-left:20px;position:relative;margin-bottom:10px}
+  li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--a1);opacity:.75}
+  li b,p b{color:var(--ink);font-weight:600}
+  code{font-family:"Space Grotesk",monospace;background:var(--panel);border:1px solid var(--line2);
+       border-radius:6px;padding:2px 7px;font-size:13.5px;color:var(--a1)}
+  .flow{margin-top:14px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:22px}
+  .flow ol{list-style:none;counter-reset:s;padding:0;margin:0}
+  .flow li{counter-increment:s;padding-left:38px;margin-bottom:14px;color:var(--sub);font-size:14.5px}
+  .flow li:last-child{margin-bottom:0}
+  .flow li::before{content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:7px;
+    background:rgba(56,189,248,.12);border:1px solid var(--line2);color:var(--a1);
+    font-family:"Space Grotesk";font-size:12px;display:grid;place-items:center}
+  .not li::before{background:none;border:none;content:"×";color:#f87171;font-size:15px;top:0;left:2px;width:auto;height:auto}
+  .tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+  .tbl th,.tbl td{text-align:left;padding:14px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{width:210px;color:var(--sub);font-weight:500}
+  .tbl td{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--dim)}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .foot a{color:var(--dim);border:none}
+  .foot a:hover{color:var(--a1)}
+  @media(max-width:700px){ .tbl th{width:130px} section{padding:30px 0} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo">BEL<b>·</b>FORTS</a>
+    <a href="/" class="back">← Back to home</a>
+  </div>
+</header>
+
+<div class="head">
+  <div class="wrap">
+    <div class="kicker mono">Google Ads API — Tool Design</div>
+    <h1>Internal keyword research tool<br><span class="gt">built on the Google Ads API</span></h1>
+    <div class="meta">
+      <b>BELFORTS LLC</b>（合同会社BELFORTS）&nbsp;·&nbsp; https://bel-forts.com<br>
+      Manager (MCC) account: <b>238-901-0145</b> &nbsp;·&nbsp; Contact: <b>k_nakashima@bel-forts.com</b><br>
+      Registered office: Miyamasuzaka Building 609, 2-19-15 Shibuya, Shibuya-ku, Tokyo 150-0002, Japan
+    </div>
+    <div class="ja">
+      <strong>このページについて。</strong>合同会社BELFORTSが Google Ads API を利用して構築している社内向けツールの設計と用途を公開しています。当社は自社で情報メディアおよびWebマーケティング事業を運営しており、どの市場・どのテーマに取り組むかを客観的な検索需要データにもとづいて判断するために、キーワードの過去実績データを参照します。取得したデータは社内の分析にのみ使用し、外部への提供・再販は行いません。広告キャンペーンの作成・運用・自動化は一切行いません。
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+  <section>
+    <h2><span class="n mono">01</span>Company &amp; business model</h2>
+    <p>BELFORTS LLC is a Japanese company operating its own owned-media and web marketing business. We build and run our own content websites — for example our corporate site at <a href="https://bel-forts.com">bel-forts.com</a> — and we decide which market niches to enter based on objective demand data rather than intuition.</p>
+    <p>We are an <b>independent Google Ads developer building an internal tool for our own company only</b>. The tool is not a product, service, or SaaS offered to third parties.</p>
+    <table class="tbl">
+      <tr><th>Legal name</th><td>BELFORTS LLC / 合同会社BELFORTS</td></tr>
+      <tr><th>Representative</th><td>Masaya Nakashima (中嶋 匡哉)</td></tr>
+      <tr><th>Founded</th><td>December 8, 2023</td></tr>
+      <tr><th>Business</th><td>Generative-AI &amp; DX consulting / Web marketing / Development and operation of owned media</td></tr>
+      <tr><th>Website</th><td>https://bel-forts.com</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n mono">02</span>What the tool does</h2>
+    <p>The tool is a small, internal, <b>read-only</b> research script used exclusively by our own team. It calls a single Google Ads API service to retrieve historical keyword planning metrics for a list of industry keywords in Japan, and stores the results in a CSV file for internal analysis.</p>
+    <ul>
+      <li>API service used: <code>KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics</code> — read-only.</li>
+      <li>Retrieved fields: average monthly searches, competition, competition index, and top-of-page CPC bid estimates.</li>
+      <li>Targeting: geo = Japan (<code>geoTargetConstants/2392</code>), language = Japanese (<code>languageConstants/1005</code>).</li>
+      <li>The data is used internally to rank markets by search demand and monetization potential, and to decide which content topics and SEO pages to build for <b>our own websites</b>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n mono">03</span>Data flow</h2>
+    <div class="flow">
+      <ol>
+        <li>An industry keyword list is prepared internally from public industry classifications.</li>
+        <li>The script calls <code>GenerateKeywordHistoricalMetrics</code> in batches (read-only).</li>
+        <li>Responses are written to <code>raw_keyword_data.csv</code>, stored on our own internal system.</li>
+        <li>We screen and rank the results internally by demand and estimated monetization.</li>
+        <li>The ranking informs the content plan for websites we own and operate ourselves.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n mono">04</span>Access &amp; intended audience</h2>
+    <ul>
+      <li>Audience: <b>internal users only</b> — our own company's team. Not a public or client-facing product.</li>
+      <li>All API calls run on our own manager (MCC) account <b>238-901-0145</b>. We do not access any third-party Google Ads account.</li>
+      <li>Authentication uses OAuth 2.0 with our own credentials. The developer token is stored securely and is never shared or embedded in any distributed artifact.</li>
+      <li>Call volume is modest and batched — a few hundred keywords per run, rate-limited.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n mono">05</span>What the tool does <b>not</b> do</h2>
+    <ul class="not">
+      <li>It does <b>not</b> create, modify, manage, or automate advertising campaigns.</li>
+      <li>It does <b>not</b> manage or access any third-party or client Google Ads account.</li>
+      <li>It does <b>not</b> resell, redistribute, or expose the retrieved data to any external party.</li>
+      <li>It is <b>not</b> offered as a tool, SaaS, or service to external users.</li>
+      <li>It does <b>not</b> use the App Conversion Tracking and Remarketing API.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n mono">06</span>Summary</h2>
+    <p>This is a narrow, read-only, internal keyword-research tool operating on our own single manager account, used solely to inform the content strategy of websites we own. Our functioning company website is available at <a href="https://bel-forts.com">https://bel-forts.com</a>, and questions about this tool can be sent to <a href="mailto:k_nakashima@bel-forts.com">k_nakashima@bel-forts.com</a>.</p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:16px">BEL<b style="color:var(--a1)">·</b>FORTS</div>
+    <div><a href="/">Home</a> &nbsp;·&nbsp; <a href="/#company">Company</a> &nbsp;·&nbsp; <a href="/#contact">Contact</a></div>
+    <small>© 2026 合同会社BELFORTS （BELFORTS LLC）</small>
+  </div>
+</footer>
+
+</body>
+</html>
