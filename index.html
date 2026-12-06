@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BELFORTS｜生成AIを、事業の現場へ。</title>
-<meta name="description" content="合同会社BELFORTSは、生成AIを研究にとどめず、実際の事業と現場の成果につなぐ会社です。市場をデータで捉え、生成AIで制作・運用を自動化し、必要な人へ必要な情報とサービスを届けます。">
+<title>BELFORTS｜事業に、AIと推進力を。</title>
+<meta name="description" content="合同会社BELFORTSは、経営層から現場までを支える実行支援型のPMOサービスを提供。企画・計画・立ち上げ・検証と改善の全段階で、生成AIを活用しながらプロジェクトを最後まで前に進めます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -173,6 +173,94 @@
     .aurora,.marq-track,.scroll-cue .bar,.tagpill .dot{animation:none}
     .rev{transition:none;opacity:1;transform:none}
   }
+
+  /* ===== PMO additions ===== */
+  .sec-alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .center{text-align:center}.center .kicker{justify-content:center}.center .lead{margin:0 auto}
+  .issue-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 24px;margin-top:56px;max-width:920px;margin-left:auto;margin-right:auto}
+  .issue{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 24px;position:relative}
+  .issue .qm{font-family:"Space Grotesk";font-size:12px;letter-spacing:.16em;color:var(--dim);margin-bottom:14px}
+  .issue h3{font-size:19px;font-weight:700;margin-bottom:10px;line-height:1.5}
+  .issue p{font-size:15px;color:var(--sub)}
+  .issue::after{content:"";position:absolute;left:28px;bottom:-9px;width:16px;height:16px;background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+  .eff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:60px}
+  .eff{text-align:center}
+  .eff .ic{width:92px;height:92px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(94,234,212,.14),rgba(129,140,248,.14));border:1px solid var(--line2)}
+  .eff .ic svg{width:36px;height:36px;stroke:var(--a1);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .eff h3{font-size:18px;font-weight:700;margin-bottom:10px;line-height:1.5}
+  .eff p{font-size:14px;color:var(--sub);text-align:left}
+  .dia-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:60px}
+  .dia{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px 28px 30px}
+  .dia h3{font-size:19px;font-weight:700;margin-bottom:6px}
+  .dia .cap{font-size:14px;color:var(--sub);margin-bottom:18px}
+  .dia svg{width:100%;max-width:400px;display:block;margin:0 auto}
+  .dia svg text{font-family:"Noto Sans JP",sans-serif;font-weight:700}
+  .tier-wrap{margin-top:90px}
+  .tiers{margin-top:40px;display:flex;flex-direction:column;gap:10px}
+  .tier{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:center}
+  .tier .bar{height:72px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:16px;margin:0 auto;border:1px solid var(--line2);background:var(--panel)}
+  .tier:nth-child(1) .bar{width:44%;background:linear-gradient(100deg,rgba(94,234,212,.30),rgba(129,140,248,.30));border-color:var(--a3)}
+  .tier:nth-child(2) .bar{width:62%;background:linear-gradient(100deg,rgba(94,234,212,.20),rgba(129,140,248,.20))}
+  .tier:nth-child(3) .bar{width:81%;background:linear-gradient(100deg,rgba(94,234,212,.11),rgba(129,140,248,.11))}
+  .tier:nth-child(4) .bar{width:100%}
+  .tier .txt{border-bottom:1px solid var(--line);padding:12px 0}
+  .tier .txt b{display:block;font-size:16px;margin-bottom:2px}
+  .tier .txt span{font-size:15px;color:var(--sub)}
+  .tier-axis{display:flex;justify-content:space-between;width:320px;font-size:12px;color:var(--dim);margin-top:10px;font-family:"Space Grotesk";letter-spacing:.1em}
+  .price{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--a1);border-radius:0;padding:24px 28px;font-size:15px;color:var(--sub)}
+  .price b{color:var(--ink)}
+  .ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+  .ai-wrap{margin-top:90px}
+  .case{margin-top:56px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:44px 44px;display:grid;grid-template-columns:1fr 1.3fr;gap:44px;align-items:center}
+  .case .tag{font-family:"Space Grotesk";font-size:12px;letter-spacing:.16em;color:var(--a1);margin-bottom:12px}
+  .case .num{font-family:"Space Grotesk";font-size:clamp(44px,5.4vw,64px);font-weight:700;line-height:1.1}
+  .case .num small{font-size:.38em;font-family:"Noto Sans JP";font-weight:700;margin-left:4px}
+  .case .numcap{font-size:14px;color:var(--sub);margin-top:8px}
+  .case h3{font-size:20px;font-weight:700;margin-bottom:14px;line-height:1.5}
+  .case p{font-size:15px;color:var(--sub)}
+  #profile .h-sec{font-size:24px;margin-bottom:0}
+  #profile{padding:90px 0}
+  .prof{display:grid;grid-template-columns:200px 1fr;gap:44px;margin-top:36px;align-items:start}
+  .prof img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:1px solid var(--line2);display:block}
+  .prof .role{font-size:13px;color:var(--sub);letter-spacing:.06em}
+  .prof .name{font-size:20px;font-weight:700;margin:2px 0 8px;letter-spacing:.06em}
+  .prof .catch{font-size:clamp(19px,2.1vw,24px);font-weight:700;line-height:1.6;margin-bottom:28px}
+  .prof .tags{font-size:13px;color:var(--sub);margin-bottom:18px;letter-spacing:.04em}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px}
+  .stat .v{font-family:"Space Grotesk";font-size:30px;font-weight:700;line-height:1.15}
+  .stat .v small{font-size:.5em;font-family:"Noto Sans JP";margin-left:2px}
+  .axes{border-top:1px solid var(--line)}
+  .axis{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .axis .ah{font-size:17px;font-weight:700}
+  .axis .an{color:var(--a1);font-size:12px;letter-spacing:.12em;margin-right:12px}
+  .axis p{font-size:15px;color:var(--sub)}
+  .axis b{color:var(--ink);font-family:"Space Grotesk","Noto Sans JP";font-size:1.15em}
+  .bio-foot{font-size:13.5px;color:var(--dim);margin-top:18px}
+  @media(max-width:620px){.axis{grid-template-columns:1fr;gap:6px}}
+  .stats-h{font-size:12.5px;color:var(--dim);letter-spacing:.08em;margin-bottom:10px}
+  .stat .k{font-size:12.5px;color:var(--sub);margin-top:4px}
+  .prof .edu{font-size:13px;color:var(--dim)}
+  .prof .bio{font-size:14.5px;color:var(--sub)}
+  .prof .bio p+p{margin-top:14px}
+  @media(max-width:980px){
+    .eff-grid{grid-template-columns:1fr 1fr}
+    .dia-grid,.ai-grid{grid-template-columns:1fr}
+    .case{grid-template-columns:1fr;padding:32px 26px;gap:24px}
+    .prof{grid-template-columns:1fr;gap:32px}
+    .prof img{max-width:200px}
+    .tier{grid-template-columns:1fr;gap:6px}
+    .tier-axis{width:100%}
+  }
+  @media(max-width:620px){.issue-grid,.eff-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+  .rtbl-wrap{margin-top:44px}
+  .rtbl{width:100%;border-collapse:collapse;font-size:14.5px}
+  .rtbl thead th{font-size:12.5px;color:var(--dim);font-weight:500;letter-spacing:.06em;text-align:left;padding:0 14px 12px;border-bottom:1px solid var(--line2)}
+  .rtbl tbody th,.rtbl tbody td{text-align:left;padding:16px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .rtbl tbody th{font-weight:700;width:26%;color:var(--ink)}
+  .rtbl tbody td{color:var(--sub)}
+  .rtbl td.r{color:var(--a1);width:26%;font-weight:500}
+  @media(max-width:760px){.rtbl thead{display:none}.rtbl,.rtbl tbody,.rtbl tr,.rtbl th,.rtbl td{display:block;width:100%!important}.rtbl tbody tr{border-bottom:1px solid var(--line);padding:14px 0}.rtbl tbody th,.rtbl tbody td{border:none;padding:2px 0}.rtbl td.r:empty{display:none}}
 </style>
 </head>
 <body>
@@ -181,9 +269,11 @@
   <div class="wrap nav">
     <a href="#top" class="logo">BEL<b>·</b>FORTS</a>
     <nav class="menu">
-      <a href="#technology">取り組む技術</a>
-      <a href="#focus">領域</a>
-      <a href="#mission">ミッション</a>
+      <a href="#issues">課題</a>
+      <a href="#service">サービス</a>
+      <a href="#results">支援実績</a>
+      <a href="#profile">代表</a>
+      <a href="#media">メディア事業</a>
       <a href="#company">会社概要</a>
     </nav>
     <a href="#contact" class="navcta">お問い合わせ</a>
@@ -197,14 +287,15 @@
   <div class="aurora a-c"></div>
   <div class="grid-bg"></div>
   <div class="wrap">
-    <div class="tagpill mono rev"><span class="dot"></span>GENERATIVE&nbsp;AI &nbsp;×&nbsp; REAL&nbsp;BUSINESS</div>
+    <div class="tagpill mono rev"><span class="dot"></span>PMO &nbsp;×&nbsp; GENERATIVE&nbsp;AI</div>
     <h1>
-      <span class="line rev d1">生成AIを、</span>
-      <span class="line rev d2"><span class="gt">事業の現場</span>へ。</span>
+      <span class="line rev d1">事業に、</span>
+      <span class="line rev d2"><span class="gt">AIと推進力</span>を。</span>
     </h1>
-    <p class="rev d3">研究のなかで止めない。生成AIを、実際に人の役に立つプロダクトと、事業の成果につなぐ。BELFORTSは、その「最後の一歩」を設計する会社です。</p>
+    <p class="rev d3">企画から改善まで、プロジェクトを最後まで前に進めます。経営層から現場まで入り込む、実行支援型のPMO。</p>
     <div class="acts rev d3">
-      <a href="#contact" class="btn p">お問い合わせ <span class="arw">→</span></a>
+      <a href="#contact" class="btn p">ご相談はこちら <span class="arw">→</span></a>
+      <a href="#service" class="btn g">サービスを見る</a>
     </div>
   </div>
   <div class="scroll-cue"><span>SCROLL</span><div class="bar"></div></div>
@@ -212,70 +303,186 @@
 
 <div class="marq">
   <div class="marq-track">
-    <span><b>RETRIEVAL-GROUNDED</b><i class="star">✦</i><b>AUTOMATED PIPELINE</b><i class="star">✦</i><b>MULTI-LAYER GATES</b><i class="star">✦</i><b>SINCE 2023.12.08</b><i class="star">✦</i><b>DATA-DRIVEN</b><i class="star">✦</i><b>HUMAN-FIRST</b><i class="star">✦</i></span>
-    <span><b>RETRIEVAL-GROUNDED</b><i class="star">✦</i><b>AUTOMATED PIPELINE</b><i class="star">✦</i><b>MULTI-LAYER GATES</b><i class="star">✦</i><b>SINCE 2023.12.08</b><i class="star">✦</i><b>DATA-DRIVEN</b><i class="star">✦</i><b>HUMAN-FIRST</b><i class="star">✦</i></span>
+    <span><b>PROJECT MANAGEMENT OFFICE</b><i class="star">✦</i><b>GENERATIVE AI</b><i class="star">✦</i><b>EXECUTION</b><i class="star">✦</i><b>DATA-DRIVEN</b><i class="star">✦</i><b>SINCE 2023.12.08</b><i class="star">✦</i><b>HUMAN-FIRST</b><i class="star">✦</i></span>
+    <span><b>PROJECT MANAGEMENT OFFICE</b><i class="star">✦</i><b>GENERATIVE AI</b><i class="star">✦</i><b>EXECUTION</b><i class="star">✦</i><b>DATA-DRIVEN</b><i class="star">✦</i><b>SINCE 2023.12.08</b><i class="star">✦</i><b>HUMAN-FIRST</b><i class="star">✦</i></span>
   </div>
 </div>
 
-<section id="technology" class="tech">
+<section id="issues" class="center">
   <div class="wrap">
-    <div class="kicker rev">Technology</div>
-    <h2 class="h-sec rev">私たちが取り組む技術</h2>
-    <p class="lead rev">大きな言語モデルをつくること自体が目的ではありません。生成AIを「信頼できる形」で「現場で回る形」にすること——その3つの技術に、私たちは集中しています。</p>
+    <div class="kicker rev">Issues</div>
+    <h2 class="h-sec rev">このようなお悩みはありませんか？</h2>
+    <div class="issue-grid" style="text-align:left">
+      <div class="issue rev d1"><div class="qm">CASE 01</div><h3>決めたことが前に進まない</h3><p>会議で方針は決まる。しかし担当も期限もあいまいなまま、気づけば止まっている。</p></div>
+      <div class="issue rev d2"><div class="qm">CASE 02</div><h3>状況が見えず、判断が遅れる</h3><p>進捗も課題もばらばらに管理され、経営層が判断の材料をつかめない。</p></div>
+      <div class="issue rev d3"><div class="qm">CASE 03</div><h3>現場の仕組みが追いつかない</h3><p>新しい事業や施策を始めても、業務フローもマニュアルも整わず、特定の人に頼った運用のまま。</p></div>
+      <div class="issue rev d3"><div class="qm">CASE 04</div><h3>推進できる人が足りない</h3><p>プロジェクトを任せられる人材が社内におらず、経営者や一部の社員に負担が集中。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="effects" class="sec-alt center">
+  <div class="wrap">
+    <div class="kicker rev">Effects</div>
+    <h2 class="h-sec rev">BELFORTSのPMOで得られる効果</h2>
+    <div class="eff-grid">
+      <div class="eff rev d1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><path d="M20 5v14"/></svg></div><h3>決めたことが、<br>期限どおりに進む</h3><p>目的・担当・期限を明確にし、会議で決まったことを最後まで追いかける。</p></div>
+      <div class="eff rev d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></div><h3>正しい判断を、<br>早く下せる</h3><p>進捗・課題・リスクをデータで見える化。判断に必要な情報を経営層へ。</p></div>
+      <div class="eff rev d3"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><h3>人に頼らない<br>仕組みが残る</h3><p>業務フロー・マニュアル・システムを整備し、定型業務は生成AIで自動化。プロジェクト終了後も、現場で回り続ける。</p></div>
+      <div class="eff rev d3"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 4v6M14 7h6"/></svg></div><h3>社内に<br>推進力が育つ</h3><p>お客様の担当者と一緒に進め、進め方のノウハウを社内に残す。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="service">
+  <div class="wrap">
+    <div class="kicker rev">Service</div>
+    <h2 class="h-sec rev">PMOサービス</h2>
+    <p class="lead rev">経営層から現場まで、プロジェクトの全段階を支援する実行支援型のPMO。進捗・課題の管理に加え、業務フロー・マニュアルの設計、データ分析、業務改善、システム・アプリ開発まで対応。</p>
+
+    <div class="dia-grid">
+      <div class="dia rev d1">
+        <h3>伴走する4つの段階</h3>
+        <p class="cap">どの段階からでも参画。必要な段階だけのご依頼も可能。</p>
+        <svg viewBox="0 0 400 400" role="img" aria-label="企画、計画、立ち上げ、検証・改善の4段階が循環する図">
+          <circle cx="200" cy="200" r="130" fill="none" stroke="#252f3f" stroke-width="2" stroke-dasharray="4 6"/>
+          <circle cx="200" cy="200" r="78" fill="url(#gA)" stroke="#5eead4" stroke-width="1.2"/>
+          <defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e7490" stop-opacity=".55"/><stop offset="1" stop-color="#4338ca" stop-opacity=".55"/></linearGradient></defs>
+          <text x="200" y="192" fill="#f0f4fa" font-size="19" text-anchor="middle">事業の</text>
+          <text x="200" y="218" fill="#f0f4fa" font-size="19" text-anchor="middle">推進</text>
+          <g fill="#0f131b" stroke="#38bdf8" stroke-width="1.2"><circle cx="200" cy="70" r="54"/><circle cx="330" cy="200" r="54"/><circle cx="200" cy="330" r="54"/><circle cx="70" cy="200" r="54"/></g>
+          <g fill="#5eead4" font-size="11" text-anchor="middle" font-family="Space Grotesk"><text x="200" y="52">01</text><text x="330" y="182">02</text><text x="200" y="312">03</text><text x="70" y="182">04</text></g>
+          <g fill="#f0f4fa" font-size="16" text-anchor="middle"><text x="200" y="80">企画</text><text x="330" y="210">計画</text><text x="200" y="340">立ち上げ</text><text x="70" y="208">検証・</text><text x="70" y="228">改善</text></g>
+        </svg>
+      </div>
+      <div class="dia rev d2">
+        <h3>対応できる領域</h3>
+        <p class="cap">進捗・課題管理から、業務の仕組みづくり、システム開発まで対応。</p>
+        <svg viewBox="0 0 400 400" role="img" aria-label="PMO×生成AIを中心に、6つの対応領域を配置した図">
+          <circle cx="200" cy="200" r="135" fill="none" stroke="#252f3f" stroke-width="2" stroke-dasharray="4 6"/>
+          <circle cx="200" cy="200" r="74" fill="url(#gB)" stroke="#5eead4" stroke-width="1.2"/>
+          <defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e7490" stop-opacity=".55"/><stop offset="1" stop-color="#4338ca" stop-opacity=".55"/></linearGradient></defs>
+          <text x="200" y="194" fill="#f0f4fa" font-size="20" text-anchor="middle" font-family="Space Grotesk">PMO</text>
+          <text x="200" y="220" fill="#f0f4fa" font-size="16" text-anchor="middle">× 生成AI</text>
+          <g fill="#0f131b" stroke="#38bdf8" stroke-width="1.2"><circle cx="200" cy="65" r="52"/><circle cx="317" cy="132" r="52"/><circle cx="317" cy="268" r="52"/><circle cx="200" cy="335" r="52"/><circle cx="83" cy="268" r="52"/></g>
+          <circle cx="83" cy="132" r="52" fill="rgba(94,234,212,.16)" stroke="#5eead4" stroke-width="1.4"/>
+          <g fill="#f0f4fa" font-size="14" text-anchor="middle">
+            <text x="200" y="61">進捗・</text><text x="200" y="79">課題管理</text>
+            <text x="317" y="128">業務フロー</text><text x="317" y="146">設計</text>
+            <text x="317" y="264">データ</text><text x="317" y="282">分析</text>
+            <text x="200" y="340">業務改善</text>
+            <text x="83" y="264">システム</text><text x="83" y="282">開発</text>
+            <text x="83" y="128">AI導入</text><text x="83" y="146">支援</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="tier-wrap">
+      <h3 class="h-sec rev" style="font-size:clamp(22px,2.6vw,30px)">支援の段階と料金</h3>
+      <p class="lead rev">PMOに求められる役割を4つの段階に分類。お客様の状況に合わせ、必要な段階を組み合わせてご提案します。</p>
+      <div class="tiers rev d1">
+        <div class="tier"><div class="bar">経営参謀</div><div class="txt"><span>経営層とともに目的・目標を定め、全体の進め方を設計。</span></div></div>
+        <div class="tier"><div class="bar">推進リード</div><div class="txt"><span>計画づくり、関係者の合意形成、課題とリスクへの先回り。</span></div></div>
+        <div class="tier"><div class="bar">仕組みづくり</div><div class="txt"><span>業務フロー・マニュアル・管理の型を整え、現場に定着。</span></div></div>
+        <div class="tier"><div class="bar">運営サポート</div><div class="txt"><span>会議運営・議事録・進捗報告などの定型業務を、生成AIも活用して代行。</span></div></div>
+      </div>
+      <div class="price rev d2"><b>料金について</b>　支援する段階と関わり方（期間・稼働量）に応じて個別にお見積もり。上の段階ほど経営に近い支援となり、料金も段階的に変わります。まずは現状をお聞かせください。</div>
+    </div>
+
+    <div class="ai-wrap">
+      <h3 class="h-sec rev" style="font-size:clamp(22px,2.6vw,30px)">2つのAI活用</h3>
+      <div class="ai-grid">
+        <div class="tcard rev d1"><div class="spot"></div>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <div class="tnum mono">AI FOR SPEED</div>
+          <h3>プロジェクトを速く進めるAI</h3>
+          <p>議事録、進捗報告、資料作成、データ集計を生成AIで自動化。関係者が判断と実行に時間を使える状態をつくる。</p>
+        </div>
+        <div class="tcard rev d2"><div class="spot"></div>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <div class="tnum mono">AI FOR OPERATIONS</div>
+          <h3>お客様の業務に根づかせるAI</h3>
+          <p>問い合わせ対応や書類作成など、日々の業務に生成AIを組み込む。プロジェクト終了後も効果が続く仕組みを構築。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="sec-alt">
+  <div class="wrap">
+    <div class="kicker rev">Results</div>
+    <h2 class="h-sec rev">支援実績</h2>
+    <p class="lead rev">これまでに支援した主な領域と成果。</p>
+    <div class="rtbl-wrap rev d1">
+      <table class="rtbl">
+        <thead><tr><th>支援領域</th><th>主な支援内容</th><th>成果</th></tr></thead>
+        <tbody>
+          <tr><th>新規事業支援</th><td>事業構想、事業計画・KPI設計、立ち上げの推進</td><td class="r">立ち上げ2年目で年間粗利1.45億円</td></tr>
+          <tr><th>PMI支援</th><td>統合計画の策定、組織・業務・システム統合の推進</td><td class="r">4社</td></tr>
+          <tr><th>営業改革支援</th><td>営業戦略の立案、営業組織とプロセスの再設計</td><td class="r">粗利 前年比800%・年間13億円規模<br>仕入れ額 月600万円→5,100万円</td></tr>
+          <tr><th>営業組織の評価設計支援</th><td>評価指標・評価制度の設計と導入</td><td class="r"></td></tr>
+          <tr><th>アライアンス戦略支援</th><td>提携スキームの設計、提携事業の推進</td><td class="r"></td></tr>
+          <tr><th>管理会計支援</th><td>配賦ルール・拠点別損益の設計、予算策定</td><td class="r"></td></tr>
+          <tr><th>経営管理支援</th><td>予実管理の仕組みづくり、取締役会・経営会議の報告設計</td><td class="r"></td></tr>
+          <tr><th>業務改善支援</th><td>業務フローの可視化と再設計、資金回収期間（CCC）の短縮</td><td class="r"></td></tr>
+          <tr><th>DX・システム開発支援</th><td>DX構想、要件定義、開発プロジェクトの推進</td><td class="r"></td></tr>
+          <tr><th>マーケティング戦略支援</th><td>市場・顧客分析、戦略とKPIの設計、予算配分</td><td class="r"></td></tr>
+          <tr><th>広告戦略支援</th><td>アカウントプランニング、媒体選定、運用体制の構築、効果検証</td><td class="r">累計5.7億円の広告投資</td></tr>
+          <tr><th>Webグロース支援</th><td>サイト戦略の立案、SEO・リブランディングの推進</td><td class="r">月間200万PV</td></tr>
+          <tr><th>集客チャネル設計支援</th><td>SNS・検索・地図・生成AI検索を含む集客導線の設計</td><td class="r"></td></tr>
+          <tr><th>データ活用支援</th><td>KPIの可視化、データに基づく意思決定の仕組みづくり</td><td class="r"></td></tr>
+          <tr><th>経営会議・経営合宿の運営支援</th><td>会議体の設計、議論の進行、決定事項の推進管理</td><td class="r"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="kicker rev">Profile</div>
+    <h2 class="h-sec rev">代表紹介</h2>
+    <div class="prof">
+      <img class="rev d1" src="/assets/nakashima.png" alt="代表 中嶋 匡哉" width="1200" height="1200">
+      <div class="rev d2">
+        <div class="role">代表</div>
+        <div class="name">中嶋 匡哉</div>
+        <div class="bio">
+          <p>上場IT企業に新卒で入社後、Webマーケティング、事業企画、BizDevに従事し、M&amp;A後のPMI、営業改革、DX、新規事業の運営まで、事業の成長と経営に関わるプロジェクトを推進。その後、社長室、経営企画、上場金融テック企業の執行役員・COOを経験。</p>
+          <p>2023年にBELFORTSを設立。新規事業、PMI、営業改革、管理会計など、経営から現場まで、幅広い領域でプロジェクトを支援し続けている。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="media" class="tech">
+  <div class="wrap">
+    <div class="kicker rev">Media Business</div>
+    <h2 class="h-sec rev">情報メディア事業</h2>
+    <p class="lead rev">独自開発の生成AI基盤で、専門メディアを自社展開。個人M&amp;A、相続、介護など、人生の大きな意思決定に関わる分野に特化し、情報収集から執筆、品質検証、公開、更新までを自動化。一次情報に基づく正確なコンテンツを、24時間体制で生み出し続けている。</p>
     <div class="tech-grid">
       <div class="tcard rev d1"><div class="spot"></div>
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div>
         <div class="tnum mono">01 / RETRIEVAL</div>
         <h3>一次情報に根ざした生成</h3>
-        <p>生成AIの弱点は、もっともらしい誤りです。公的データや一次ソースに結び付けて出力し、根拠と更新日を明示する仕組みを標準化。「検証できる情報」だけを世に出します。</p>
+        <p>生成AIの弱点は、もっともらしい誤りです。公的データや一次ソースに結び付けて出力し、根拠と更新日を明示する仕組みを標準化。「検証できる情報」だけを世に出す。</p>
       </div>
       <div class="tcard rev d2"><div class="spot"></div>
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h8"/><circle cx="18" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg></div>
         <div class="tnum mono">02 / PIPELINE</div>
         <h3>制作から運用までの自動化</h3>
-        <p>情報の収集、原稿の生成、品質チェック、公開、鮮度の更新まで。人手の工程をパイプライン化し、24時間止まらずに回り続ける運用基盤を設計します。</p>
+        <p>情報の収集、原稿の生成、品質チェック、公開、鮮度の更新まで。人手の工程をパイプライン化し、24時間止まらずに回り続ける運用基盤を設計。</p>
       </div>
       <div class="tcard rev d3"><div class="spot"></div>
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <div class="tnum mono">03 / EVALUATION</div>
         <h3>多層の品質ゲート</h3>
-        <p>AIの出力をそのまま信じない。網羅性・正確性・重複を機械的に検査する多層のゲートを通し、基準を満たさないものは公開させない。品質を仕組みで担保します。</p>
+        <p>AIの出力をそのまま信じない。網羅性・正確性・重複を機械的に検査する多層のゲートを通し、基準を満たさないものは公開させない。品質を仕組みで担保。</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="focus">
-  <div class="wrap">
-    <div class="kicker rev">Focus</div>
-    <h2 class="h-sec rev">取り組む領域</h2>
-    <p class="lead rev">技術を、机上ではなく「誰かの役に立つ形」で届けるために。私たちは次の領域で、生成AIを実装しています。</p>
-    <div class="focus-list">
-      <div class="frow rev">
-        <div class="fi mono">A</div>
-        <h4>情報メディアの自律運営</h4>
-        <p>大きな意思決定を控えた人へ、信頼できる情報と相談先を届ける。特定分野に特化した情報メディアを、生成AIで制作・更新しながら自ら運営します。</p>
-      </div>
-      <div class="frow rev">
-        <div class="fi mono">B</div>
-        <h4>マーケティングの高度化</h4>
-        <p>探している人に、必要なサービスを見つけてもらう。データ分析と生成AIを組み合わせ、届けるべき相手へ、届くべきメッセージを設計します。</p>
-      </div>
-      <div class="frow rev">
-        <div class="fi mono">C</div>
-        <h4>業務のAI実装支援</h4>
-        <p>現場が本当に楽になるところまで。生成AIとDXを日々の業務に根づかせ、人が人にしかできない仕事に時間を使える状態をつくります。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="mission" class="band">
-  <div class="glowb"></div>
-  <div class="wrap">
-    <div class="kicker rev" style="justify-content:center">Our Belief</div>
-    <p class="q rev"><span class="ql">本当に良いものが、埋もれてしまわないように。</span><span class="ql"><span class="gt">探している人</span>と<span class="gt">応えられる事業</span>を、正しくつなぐ。</span></p>
-    <p class="sub rev d1">生成AIは、その「出会い」を今までにない規模と速さで設計できる技術だと、私たちは考えています。</p>
   </div>
 </section>
 
@@ -288,7 +495,7 @@
       <tr><th>代表者</th><td>代表　中嶋 匡哉</td></tr>
       <tr><th>設立</th><td>2023年12月8日</td></tr>
       <tr><th>所在地</th><td>〒150-0002　東京都渋谷区渋谷2-19-15　宮益坂ビルディング609</td></tr>
-      <tr><th>事業内容</th><td>生成AI・DXコンサルティング／Webマーケティング支援／情報メディアの開発・運営</td></tr>
+      <tr><th>事業内容</th><td>PMO・経営コンサルティング／生成AI導入支援／システム・アプリ開発／情報メディアの開発・運営</td></tr>
       <tr><th>連絡先</th><td>k_nakashima@bel-forts.com</td></tr>
       <tr><th>技術情報</th><td><a href="/ads-api.html" style="color:var(--a1);border-bottom:1px solid var(--line2)">Google Ads API を利用した社内向けキーワード調査ツールの設計と用途 →</a></td></tr>
     </table>
